@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest an improvement for a plugin or the repository
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - OpenCode Go Usage
+        - Spark Pet
+        - Installation / docs / release tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What is hard, missing or pleasant to improve today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What should happen? Keep it concrete, and mark anything that needs API discovery.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints
+      options:
+        - label: This keeps the plugins local-first, with honest data and no new privileged capabilities without discussion.
+          required: true

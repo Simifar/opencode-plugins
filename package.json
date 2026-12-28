@@ -11,7 +11,8 @@
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present",
     "test": "node --test \"packages/*/tests/*.test.ts\"",
-    "check": "npm run typecheck && npm test",
+    "verify:repo": "node scripts/verify-repo.mjs",
+    "check": "npm run typecheck && npm test && npm run verify:repo",
     "pack:dry": "npm pack --dry-run --workspace packages/opencode-go-usage && npm pack --dry-run --workspace packages/opencode-composer-spark"
   },
   "devDependencies": {

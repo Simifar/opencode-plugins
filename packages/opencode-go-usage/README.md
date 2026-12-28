@@ -39,6 +39,7 @@ Or add to `opencode.json(c)`:
 }
 ```
 
+Use the one-command installer or read the full [installation guide](https://github.com/Simifar/opencode-plugins/blob/main/docs/INSTALL.md).
 On Desktop, approve the plugin once and reload it from **Settings → Extensions →
 Plugins** after updates. Run `/go-usage` or click the top bar to open details.
 

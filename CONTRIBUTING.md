@@ -10,8 +10,11 @@ npm run check
 npm run pack:dry
 ```
 
-- `npm run check` runs TypeScript for both GUI plugins and the TUI, then all
-  `node --test` tests.
+- `npm run check` runs TypeScript for both GUI plugins and the TUI, all
+  `node --test` tests, then `scripts/verify-repo.mjs` (versions, exports,
+  stores, locale catalogs, docs and leftover markers).
+- Dry-run installers: `pwsh -NoProfile -File ./install.ps1 -DryRun` and
+  `bash ./install.sh --dry-run`. CI runs both on Ubuntu and Windows.
 - Use `opencode-desktop --live --plugin-dir packages/<package>` to preview a
   plugin against the live local OpenCode service.
 - Keep the GUI folder build-free: Desktop loads `plugin.toml`, TypeScript

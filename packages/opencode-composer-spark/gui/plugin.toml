@@ -1,0 +1,10 @@
+#:schema ../../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-composer-spark"
+name = "Spark Pet"
+version = "1.0.0"
+contract = "1.23"
+description = "A small desk companion in the corner of OpenCode Desktop that reacts to typing, thinking and answers"
+entry = "init.ts"
+
+[[stores]]
+name = "spark.prefs"

@@ -1,0 +1,35 @@
+{
+  "name": "opencode-composer-spark",
+  "version": "1.0.0",
+  "description": "Spark Pet: a small desk companion for OpenCode Desktop with moods, practical status and plenty of lines.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Simifar",
+  "homepage": "https://github.com/Simifar/opencode-plugins/tree/main/packages/opencode-composer-spark",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Simifar/opencode-plugins.git",
+    "directory": "packages/opencode-composer-spark"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "desktop",
+    "mascot",
+    "pet"
+  ],
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml"
+  },
+  "files": [
+    "gui",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p gui/tsconfig.json"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.7"
+  }
+}

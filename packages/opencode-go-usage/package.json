@@ -1,0 +1,42 @@
+{
+  "name": "opencode-go-usage",
+  "version": "1.0.0",
+  "description": "OpenCode Go usage limits in the OpenCode top bar, with forecasts, history, alerts and a desktop settings dialog.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Simifar",
+  "homepage": "https://github.com/Simifar/opencode-plugins/tree/main/packages/opencode-go-usage",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Simifar/opencode-plugins.git",
+    "directory": "packages/opencode-go-usage"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "opencode-go",
+    "usage",
+    "limits"
+  ],
+  "exports": {
+    "./gui-experimental": "./gui/plugin.toml",
+    "./tui": "./tui/tui.tsx"
+  },
+  "files": [
+    "gui",
+    "tui",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p gui/tsconfig.json && tsc -p tsconfig.tui.json"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.6.7"
+  },
+  "devDependencies": {
+    "@opentui/core": "^0.9.18",
+    "@opentui/solid": "^0.9.18",
+    "solid-js": "^1.9.17"
+  }
+}

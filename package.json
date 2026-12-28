@@ -1,0 +1,21 @@
+{
+  "name": "opencode-plugins",
+  "private": true,
+  "version": "1.0.0",
+  "description": "OpenCode plugins by Simifar: Go usage limits and Spark Pet.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "node --test \"packages/*/tests/*.test.ts\"",
+    "check": "npm run typecheck && npm test",
+    "pack:dry": "npm pack --dry-run --workspace packages/opencode-go-usage && npm pack --dry-run --workspace packages/opencode-composer-spark"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  }
+}

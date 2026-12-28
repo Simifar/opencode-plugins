@@ -42,7 +42,7 @@ jobs:
       - run: npm run check
       - run: npm run pack:dry
       - name: Pack package
-        run: npm pack "$PACKAGE_DIR" --pack-destination dist
+        run: npm pack "./$PACKAGE_DIR" --pack-destination dist
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}

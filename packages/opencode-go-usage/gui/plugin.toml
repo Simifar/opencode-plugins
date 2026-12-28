@@ -1,0 +1,13 @@
+#:schema ../../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-go-usage"
+name = "OpenCode Go Usage"
+version = "1.0.0"
+contract = "1.23"
+description = "Shows OpenCode Go limits in the top bar, with forecasts, history, alerts and a settings dialog"
+entry = "init.ts"
+
+[[stores]]
+name = "go-usage.prefs"
+
+[[stores]]
+name = "go-usage.data"

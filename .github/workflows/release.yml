@@ -1,0 +1,49 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "go-usage-v*"
+      - "spark-v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af # v4.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verify tag matches package version
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          if [[ "$tag" == go-usage-v* ]]; then
+            dir="packages/opencode-go-usage"
+            prefix="go-usage-v"
+          elif [[ "$tag" == spark-v* ]]; then
+            dir="packages/opencode-composer-spark"
+            prefix="spark-v"
+          else
+            echo "Unsupported tag: $tag" >&2
+            exit 1
+          fi
+          expected="${tag#"$prefix"}"
+          actual="$(node -p "JSON.parse(require('fs').readFileSync('$dir/package.json','utf8')).version")"
+          if [[ "$expected" != "$actual" ]]; then
+            echo "Tag version $expected does not match $dir/package.json version $actual" >&2
+            exit 1
+          fi
+          echo "PACKAGE_DIR=$dir" >> "$GITHUB_ENV"
+      - run: npm run check
+      - run: npm run pack:dry
+      - name: Pack package
+        run: npm pack "$PACKAGE_DIR" --pack-destination dist
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/*.tgz --title "$GITHUB_REF_NAME" --generate-notes
